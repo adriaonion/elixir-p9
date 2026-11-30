@@ -1,20 +1,19 @@
 ---
-// Estructura comun de todas las paginas: <head>, letras, barra superior, contenido y pie.
-// Cada pagina solo pone su contenido dentro de <Base titulo="...">.
+// Estructura común de las páginas de Elixir.
 import '../index.css';
+import AvisoConexion from '../components/AvisoConexion.astro';
 import TopBar from '../components/TopBar.astro';
 import AdminNav from '../components/AdminNav.astro';
-
 import { pwaInfo } from 'virtual:pwa-info';
 
 interface Props {
   titulo: string;
   descripcion?: string;
-  admin?: boolean;       // agrega la navegacion del panel
-  sinCabecera?: boolean; // portada: sin barra superior ni pie
-  imagen?: string;       // foto para compartir en redes (Open Graph)
+  admin?: boolean;
+  sinCabecera?: boolean;
+  imagen?: string;
   tipo?: 'website' | 'product';
-  indexar?: boolean;     // false en paginas privadas (carrito, pedidos, admin...)
+  indexar?: boolean;
 }
 
 const {
@@ -27,24 +26,41 @@ const {
   indexar = !admin,
 } = Astro.props;
 
-// SEO: una sola URL oficial por pagina (sin ?q=, ?destacado=, etc.) y textos cortos
-const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+// Metadatos para buscadores y enlaces compartidos.
+const canonical = new URL(
+  Astro.url.pathname,
+  Astro.site ?? Astro.url,
+).href;
+
 const tituloCompleto = `${titulo} · Elixir`;
-const resumen = descripcion.length > 160 ? `${descripcion.slice(0, 157).trimEnd()}...` : descripcion;
-const imagenCompartir = new URL(imagen || '/imagenes/DonJulio70.webp', Astro.site ?? Astro.url).href;
+
+const resumen =
+  descripcion.length > 160
+    ? `${descripcion.slice(0, 157).trimEnd()}...`
+    : descripcion;
+
+const imagenCompartir = new URL(
+  imagen || '/imagenes/DonJulio70.webp',
+  Astro.site ?? Astro.url,
+).href;
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
     <title>{tituloCompleto}</title>
     <meta name="description" content={resumen} />
     <link rel="canonical" href={canonical} />
+
     {!indexar && <meta name="robots" content="noindex" />}
 
-    <!-- Open Graph: como se ve el enlace al compartirlo (WhatsApp, Facebook, X) -->
+    <!-- Información para compartir enlaces en redes. -->
     <meta property="og:type" content={tipo} />
     <meta property="og:site_name" content="Elixir" />
     <meta property="og:locale" content="es_MX" />
@@ -54,48 +70,71 @@ const imagenCompartir = new URL(imagen || '/imagenes/DonJulio70.webp', Astro.sit
     <meta property="og:image" content={imagenCompartir} />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- Configuración visual y manifiesto de la PWA. -->
     <meta name="theme-color" content="#6b1d2a" />
-<link rel="apple-touch-icon" href="/icons/icon-192.png" />
-
-{pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Las fuentes del sistema evitan una descarga que bloqueaba el primer render. -->
+
+    {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+
     <slot name="head" />
   </head>
 
-
   <body>
-    <a class="saltar no-imprimir" href="#contenido">Saltar al contenido</a>
-    {!sinCabecera && <div class="no-imprimir"><TopBar admin={admin} /></div>}
-    {admin && <div class="no-imprimir"><AdminNav /></div>}
+    <AvisoConexion />
+
+    <a class="saltar no-imprimir" href="#contenido">
+      Saltar al contenido
+    </a>
+
+    {
+      !sinCabecera && (
+        <div class="no-imprimir">
+          <TopBar admin={admin} />
+        </div>
+      )
+    }
+
+    {
+      admin && (
+        <div class="no-imprimir">
+          <AdminNav />
+        </div>
+      )
+    }
 
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
 
-    {!sinCabecera && (
-      <footer class="pie no-imprimir">
-        <div class="contenedor">
-          <span>© 2026 Elixir · Proyecto de Programacion Web 2</span>
-          <nav aria-label="Pie de pagina">
-            <a href="/tienda">Tienda</a>
-            <a href="/mis-pedidos">Mis pedidos</a>
-          </nav>
-          <span>Evita el exceso. Prohibida la venta a menores de edad.</span>
-        </div>
-      </footer>
-    )}
+    {
+      !sinCabecera && (
+        <footer class="pie no-imprimir">
+          <div class="contenedor">
+            <span>© 2026 Elixir · Proyecto de Programacion Web 2</span>
 
-<script>
-  import { registerSW } from 'virtual:pwa-register';
+            <nav aria-label="Pie de pagina">
+              <a href="/tienda">Tienda</a>
+              <a href="/mis-pedidos">Mis pedidos</a>
+            </nav>
 
-  registerSW({
-    immediate: true,
-    onRegisterError(error) {
-      console.error('No se pudo registrar la PWA:', error);
-    },
-  });
-</script>
+            <span>
+              Evita el exceso. Prohibida la venta a menores de edad.
+            </span>
+          </div>
+        </footer>
+      )
+    }
 
+    <script>
+      import { registerSW } from 'virtual:pwa-register';
+
+      registerSW({
+        immediate: true,
+        onRegisterError(error) {
+          console.error('No se pudo registrar la PWA:', error);
+        },
+      });
+    </script>
   </body>
 </html>

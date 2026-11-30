@@ -1,0 +1,39 @@
+<div
+  id="aviso-conexion"
+  class="aviso-conexion"
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+></div>
+
+<style>
+  .aviso-conexion {
+    background: #fff3cd;
+    color: #493600;
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+  }
+
+  .aviso-conexion:not(:empty) {
+    padding: 12px 20px;
+    border-bottom: 1px solid #947000;
+  }
+</style>
+
+<script>
+  const aviso = document.getElementById('aviso-conexion');
+
+  function actualizarConexion() {
+    if (!aviso) return;
+
+    aviso.textContent = navigator.onLine
+      ? ''
+      : 'Sin conexión. Puedes consultar las páginas guardadas. Los precios y las existencias pueden haber cambiado. Para comprar necesitas internet.';
+  }
+
+  actualizarConexion();
+
+  window.addEventListener('online', actualizarConexion);
+  window.addEventListener('offline', actualizarConexion);
+</script>

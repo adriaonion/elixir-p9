@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#6b1d2a" />
+    <title>Sin conexión · Elixir</title>
+
+    <style>
+      :root {
+        --c-marca: #6b1d2a;
+        --c-fondo: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--c-fondo);
+        color: #242424;
+        font-family: system-ui, sans-serif;
+      }
+
+      main {
+        max-width: 480px;
+        text-align: center;
+      }
+
+      .marca {
+        color: var(--c-marca);
+        font-size: 32px;
+        font-weight: 700;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      p {
+        line-height: 1.6;
+      }
+
+      .acciones {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      button,
+      a {
+        padding: 12px 18px;
+        border: 2px solid var(--c-marca);
+        border-radius: 8px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button {
+        background: var(--c-marca);
+        color: #ffffff;
+      }
+
+      a {
+        background: var(--c-fondo);
+        color: var(--c-marca);
+        text-decoration: none;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #242424;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <p class="marca">elixir</p>
+      <h1>Esta página no está disponible sin conexión</h1>
+
+      <p>
+        No pudimos conectarnos y no tenemos una copia guardada
+        de esta página.
+      </p>
+
+      <p>
+        Puedes intentar abrir el catálogo si ya lo visitaste
+        con conexión, o volver a intentarlo cuando tengas internet.
+      </p>
+
+      <div class="acciones">
+        <button id="reintentar" type="button">Reintentar</button>
+        <a href="/tienda">Ir al catálogo</a>
+      </div>
+
+      <p>
+        Para iniciar sesión, confirmar existencias o realizar una compra
+        necesitas conexión.
+      </p>
+    </main>
+
+    <script>
+      document.querySelector('#reintentar').addEventListener('click', () => {
+        window.location.reload();
+      });
+    </script>
+  </body>
+</html>
