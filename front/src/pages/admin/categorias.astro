@@ -1,0 +1,17 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import AdminCategorias from '../../components/islands/AdminCategorias.jsx';
+---
+
+<Base titulo="Categorias - Admin" admin>
+  <div class="contenedor pagina">
+    <div class="encabezado-pagina">
+      <div>
+        <h1>Categorias</h1>
+        <p>Una categoria solo se puede borrar cuando no tiene productos.</p>
+      </div>
+    </div>
+    <AdminCategorias client:load />
+  </div>
+</Base>

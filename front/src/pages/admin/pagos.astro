@@ -1,0 +1,17 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import AdminPagos from '../../components/islands/AdminPagos.jsx';
+---
+
+<Base titulo="Pagos - Admin" admin>
+  <div class="contenedor pagina">
+    <div class="encabezado-pagina">
+      <div>
+        <h1>Pagos</h1>
+        <p>Cada intento de cobro con Mercado Pago y PayPal.</p>
+      </div>
+    </div>
+    <AdminPagos client:load />
+  </div>
+</Base>

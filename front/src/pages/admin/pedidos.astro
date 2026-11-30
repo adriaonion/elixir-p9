@@ -1,0 +1,17 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import AdminPedidos from '../../components/islands/AdminPedidos.jsx';
+---
+
+<Base titulo="Pedidos - Admin" admin>
+  <div class="contenedor pagina">
+    <div class="encabezado-pagina">
+      <div>
+        <h1>Pedidos</h1>
+        <p>Avanza el envio de los pedidos pagados paso a paso.</p>
+      </div>
+    </div>
+    <AdminPedidos client:load />
+  </div>
+</Base>

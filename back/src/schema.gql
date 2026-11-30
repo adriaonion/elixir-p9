@@ -1,0 +1,441 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Categoria {
+  id: ID!
+  nombre: String!
+  productos: [Producto!]
+}
+
+type Producto {
+  id: ID!
+  nombre: String!
+  precio: Float!
+  precioAntes: Float
+  premium: Boolean
+  stock: Int!
+  descripcion: String!
+  imagen: String!
+  categoriaId: ID!
+  categoria: Categoria
+}
+
+type Usuario {
+  id: ID!
+  nombre: String!
+  email: String!
+  rol: Rol!
+  activo: Boolean
+  fechaNacimiento: DateTime
+  telefono: String
+  identidadVerificada: Boolean
+  verificacionEstado: String
+  createdAt: DateTime
+}
+
+enum Rol {
+  CLIENTE
+  ADMIN
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type AuthPayload {
+  accessToken: String!
+  usuario: Usuario!
+}
+
+type ItemPedidoType {
+  productoId: ID!
+  nombre: String!
+  cantidad: Int!
+  precioUnit: Float!
+}
+
+type Pedido {
+  id: ID!
+  fecha: DateTime!
+  estado: String!
+  envio: String
+  envioActualizadoEn: DateTime
+  total: Float!
+  metodoPago: String
+  expiraEn: DateTime
+  pagadoEn: DateTime
+  usuarioId: ID!
+  usuario: Usuario
+  detalles: [ItemPedidoType!]!
+  pagos: [PagoRegistro!]!
+}
+
+type PagoIniciado {
+  url: String!
+  pagoId: ID!
+}
+
+type PagoRegistro {
+  id: ID!
+  pedidoId: ID!
+  proveedor: String!
+  estado: String!
+  monto: Float!
+  moneda: String!
+  referencia: String
+  pagoIdExterno: String
+  creadoEn: DateTime!
+  actualizadoEn: DateTime!
+}
+
+type ConfigPagos {
+  mpPublicKey: String
+  paypalClientId: String
+  paypalCurrency: String!
+}
+
+type ResultadoPagoMP {
+  estado: String!
+  detalle: String
+  urlComprobante: String
+  pedidoEstado: String!
+}
+
+type PuntoVenta {
+  fecha: String!
+  total: Float!
+  pedidos: Int!
+}
+
+type ProductoTop {
+  nombre: String!
+  unidades: Int!
+  ingresos: Float!
+}
+
+type VentaMetodo {
+  metodo: String!
+  total: Float!
+  pedidos: Int!
+}
+
+type EstadoConteo {
+  estado: String!
+  cantidad: Int!
+}
+
+type ProductoStockBajo {
+  id: ID!
+  nombre: String!
+  stock: Int!
+}
+
+type ProductoSinMovimiento {
+  id: ID!
+  nombre: String!
+  stock: Int!
+}
+
+type CategoriaVenta {
+  categoria: String!
+  total: Float!
+  unidades: Int!
+}
+
+type ClienteTop {
+  id: ID!
+  nombre: String!
+  email: String!
+  pedidos: Int!
+  total: Float!
+}
+
+type PuntoUsuarios {
+  fecha: String!
+  cantidad: Int!
+}
+
+type DiaSemanaVenta {
+  dia: String!
+  total: Float!
+  pedidos: Int!
+}
+
+type HoraVenta {
+  hora: Int!
+  pedidos: Int!
+}
+
+type ParProductos {
+  a: String!
+  b: String!
+  veces: Int!
+}
+
+type Estadisticas {
+  ingresosTotales: Float!
+  pedidosPagados: Int!
+  ticketPromedio: Float!
+  pedidosPendientes: Int!
+  ingresosAnterior: Float!
+  pedidosAnterior: Int!
+  tasaConversion: Float!
+  pedidosCreados: Int!
+  usuariosNuevos: Int!
+  clientesRecurrentes: Int!
+  ventasPorDia: [PuntoVenta!]!
+  ventasPorDiaSemana: [DiaSemanaVenta!]!
+  ventasPorHora: [HoraVenta!]!
+  topProductos: [ProductoTop!]!
+  ventasPorCategoria: [CategoriaVenta!]!
+  productosRelacionados: [ParProductos!]!
+  productosSinMovimiento: [ProductoSinMovimiento!]!
+  stockBajo: [ProductoStockBajo!]!
+  topClientes: [ClienteTop!]!
+  usuariosPorDia: [PuntoUsuarios!]!
+  ventasPorMetodo: [VentaMetodo!]!
+  pedidosPorEstado: [EstadoConteo!]!
+}
+
+type ActualizacionEstadisticas {
+  motivo: String!
+  referencia: ID
+  fecha: DateTime!
+}
+
+type ProductoCambio {
+  accion: String!
+  productoId: ID!
+  categoriaId: ID!
+  producto: Producto
+}
+
+type CategoriaAdmin {
+  id: ID!
+  nombre: String!
+  totalProductos: Int!
+}
+
+type ProductosPagina {
+  items: [Producto!]!
+  total: Int!
+  pagina: Int!
+  paginas: Int!
+}
+
+type PedidosPagina {
+  items: [Pedido!]!
+  total: Int!
+  pagina: Int!
+  paginas: Int!
+}
+
+type PagosPagina {
+  items: [PagoRegistro!]!
+  total: Int!
+  pagina: Int!
+  paginas: Int!
+}
+
+type UsuariosPagina {
+  items: [Usuario!]!
+  total: Int!
+  pagina: Int!
+  paginas: Int!
+}
+
+type FirmaSubida {
+  cloudName: String!
+  apiKey: String!
+  timestamp: Int!
+  folder: String!
+  allowedFormats: String!
+  signature: String!
+  urlSubida: String!
+}
+
+type RegistroBitacora {
+  id: ID!
+  fecha: DateTime!
+  adminEmail: String!
+  accion: String!
+  entidad: String!
+  entidadId: String
+  detalle: String
+}
+
+type BitacoraPagina {
+  items: [RegistroBitacora!]!
+  total: Int!
+  pagina: Int!
+  paginas: Int!
+}
+
+type EstadoIdentidad {
+  requerida: Boolean!
+  verificada: Boolean!
+  estado: String
+}
+
+type SesionIdentidad {
+  url: String!
+}
+
+type Query {
+  productos(skip: Int = 0, take: Int = 20): [Producto!]!
+  productoPorId(id: ID!): Producto
+  masVendidos(limite: Int = 8): [Producto!]!
+  productosPorCategoria(categoriaId: ID!): [Producto!]!
+  usuarios: [Usuario!]!
+  pedidos: [Pedido!]!
+  misPedidos: [Pedido!]!
+  miPedido(id: ID!): Pedido!
+  categorias: [Categoria!]!
+  categoriaPorId(id: ID!): Categoria
+  configPagos: ConfigPagos!
+  pagos: [PagoRegistro!]!
+  estadisticas(dias: Int = 30): Estadisticas!
+  productosPagina(filtro: FiltroProductos, pagina: Int, porPagina: Int): ProductosPagina!
+  pedidosPagina(filtro: FiltroPedidos, pagina: Int, porPagina: Int): PedidosPagina!
+  facturasPagina(filtro: FiltroFacturas, pagina: Int, porPagina: Int): PedidosPagina!
+  exportarFacturasCsv(filtro: FiltroFacturas): String!
+  pagosPagina(filtro: FiltroPagos, pagina: Int, porPagina: Int): PagosPagina!
+  usuariosPagina(filtro: FiltroUsuarios, pagina: Int, porPagina: Int): UsuariosPagina!
+  categoriasAdmin: [CategoriaAdmin!]!
+  bitacoraPagina(filtro: FiltroBitacora, pagina: Int, porPagina: Int): BitacoraPagina!
+  miVerificacion: EstadoIdentidad!
+}
+
+input FiltroProductos {
+  buscar: String
+  categoriaId: ID
+  stock: String
+}
+
+input FiltroPedidos {
+  buscar: String
+  estado: String
+  envio: String
+  metodoPago: String
+  desde: String
+  hasta: String
+}
+
+input FiltroFacturas {
+  buscar: String
+  metodoPago: String
+  desde: String
+  hasta: String
+}
+
+input FiltroPagos {
+  buscar: String
+  proveedor: String
+  estado: String
+  desde: String
+  hasta: String
+}
+
+input FiltroUsuarios {
+  buscar: String
+  rol: Rol
+  estado: String
+}
+
+input FiltroBitacora {
+  buscar: String
+  entidad: String
+  desde: String
+  hasta: String
+}
+
+type Mutation {
+  crearProducto(data: CrearProductoInput!): Producto!
+  actualizarProducto(id: ID!, data: ActualizarProductoInput!): Producto!
+  eliminarProducto(id: ID!): Producto!
+  registrar(data: RegistrarInput!): AuthPayload!
+  login(data: LoginInput!): AuthPayload!
+  solicitarRecuperacion(email: String!): Boolean!
+  restablecerPassword(token: String!, password: String!): Boolean!
+  crearUsuario(data: CrearUsuarioInput!): Usuario!
+  cambiarEstadoUsuario(id: ID!, activo: Boolean!): Usuario!
+  confirmarFechaNacimiento(fecha: String!): Usuario!
+  actualizarTelefono(telefono: String): Usuario!
+  crearPedido(items: [ItemPedidoInput!]!): Pedido!
+  cancelarPedido(id: ID!): Pedido!
+  cambiarEnvioPedido(id: ID!, envio: String!): Pedido!
+  pagarConMercadoPago(pedidoId: ID!, datos: String!): ResultadoPagoMP!
+  crearOrdenPayPal(pedidoId: ID!): String!
+  capturarPayPal(pedidoId: ID!, orderId: String!): Pedido!
+  iniciarPago(pedidoId: ID!, proveedor: String!): PagoIniciado!
+  confirmarPago(pedidoId: ID!): Pedido!
+  actualizarUsuario(id: ID!, data: ActualizarUsuarioInput!): Usuario!
+  restablecerPasswordUsuario(id: ID!, password: String!): Boolean!
+  crearCategoria(nombre: String!): CategoriaAdmin!
+  actualizarCategoria(id: ID!, nombre: String!): CategoriaAdmin!
+  eliminarCategoria(id: ID!): Boolean!
+  firmarSubidaImagen: FirmaSubida!
+  iniciarVerificacion: SesionIdentidad!
+}
+
+input CrearProductoInput {
+  nombre: String!
+  precio: Float!
+  stock: Int!
+  descripcion: String!
+  imagen: String!
+  categoriaId: ID!
+  precioAntes: Float
+  premium: Boolean
+}
+
+input ActualizarProductoInput {
+  nombre: String
+  precio: Float
+  stock: Int
+  descripcion: String
+  imagen: String
+  categoriaId: ID
+  precioAntes: Float
+  premium: Boolean
+}
+
+input RegistrarInput {
+  nombre: String!
+  email: String!
+  password: String!
+  fechaNacimiento: String!
+  telefono: String
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input CrearUsuarioInput {
+  nombre: String!
+  email: String!
+  password: String!
+  rol: Rol!
+}
+
+input ItemPedidoInput {
+  productoId: ID!
+  nombre: String!
+  cantidad: Int!
+  precioUnit: Float!
+}
+
+input ActualizarUsuarioInput {
+  nombre: String
+  rol: Rol
+}
+
+type Subscription {
+  miPedidoActualizado(pedidoId: ID): Pedido!
+  estadisticasActualizadas: ActualizacionEstadisticas!
+  productoCambio(productoId: ID): ProductoCambio!
+}

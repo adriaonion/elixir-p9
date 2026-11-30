@@ -1,0 +1,17 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import AdminFacturas from '../../components/islands/AdminFacturas.jsx';
+---
+
+<Base titulo="Comprobantes - Admin" admin>
+  <div class="contenedor pagina">
+    <div class="encabezado-pagina">
+      <div>
+        <h1>Comprobantes</h1>
+        <p>Comprobantes de compra de los pedidos pagados. No son facturas fiscales (CFDI).</p>
+      </div>
+    </div>
+    <AdminFacturas client:load />
+  </div>
+</Base>

@@ -1,0 +1,40 @@
+{
+  "name": "front",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build:local": "astro build --config astro.local.config.mjs",
+    "start:local": "node scripts/servir-local.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/netlify": "^8.2.9",
+    "@astrojs/react": "^7.0.0",
+    "@astrojs/vercel": "^11.0.22",
+    "@didit-protocol/sdk-web": "0.5.1",
+    "@netlify/blobs": "^11.1.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.3.5",
+    "graphql-ws": "^6.4.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "recharts": "^3.10.1",
+    "zustand": "^5.0.15"
+  },
+  "allowScripts": {
+    "esbuild": true
+  },
+  "overrides": {
+    "react-is": "$react"
+  },
+  "devDependencies": {
+    "@astrojs/node": "^11.1.14"
+  }
+}

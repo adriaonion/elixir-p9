@@ -1,0 +1,16 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+import CarritoContenido from '../components/islands/CarritoContenido.jsx';
+---
+
+<Base titulo="Tu carrito">
+  <div class="contenedor pagina">
+    <div class="encabezado-pagina">
+      <div>
+        <h1>Tu carrito</h1>
+      </div>
+    </div>
+    <CarritoContenido client:load />
+  </div>
+</Base>

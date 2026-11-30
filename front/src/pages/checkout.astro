@@ -1,0 +1,17 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+import CheckoutContenido from '../components/islands/CheckoutContenido.jsx';
+---
+
+<Base titulo="Confirmar pedido">
+  <div class="contenedor pagina">
+    <div class="encabezado-pagina">
+      <div>
+        <h1>Confirmar pedido</h1>
+        <p>Revisa tus productos antes de pagar.</p>
+      </div>
+    </div>
+    <CheckoutContenido client:load />
+  </div>
+</Base>

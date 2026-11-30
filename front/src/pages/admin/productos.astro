@@ -1,0 +1,17 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import AdminProductos from '../../components/islands/AdminProductos.jsx';
+---
+
+<Base titulo="Productos - Admin" admin>
+  <div class="contenedor pagina">
+    <div class="encabezado-pagina">
+      <div>
+        <h1>Productos</h1>
+        <p>Catalogo, precios, promociones e inventario.</p>
+      </div>
+    </div>
+    <AdminProductos client:load />
+  </div>
+</Base>

@@ -1,0 +1,82 @@
+---
+// Estructura comun de todas las paginas: <head>, letras, barra superior, contenido y pie.
+// Cada pagina solo pone su contenido dentro de <Base titulo="...">.
+import '../index.css';
+import TopBar from '../components/TopBar.astro';
+import AdminNav from '../components/AdminNav.astro';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  admin?: boolean;       // agrega la navegacion del panel
+  sinCabecera?: boolean; // portada: sin barra superior ni pie
+  imagen?: string;       // foto para compartir en redes (Open Graph)
+  tipo?: 'website' | 'product';
+  indexar?: boolean;     // false en paginas privadas (carrito, pedidos, admin...)
+}
+
+const {
+  titulo,
+  descripcion = 'Elixir: tienda en linea de licores con pago seguro y seguimiento de tu pedido.',
+  admin = false,
+  sinCabecera = false,
+  imagen,
+  tipo = 'website',
+  indexar = !admin,
+} = Astro.props;
+
+// SEO: una sola URL oficial por pagina (sin ?q=, ?destacado=, etc.) y textos cortos
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const tituloCompleto = `${titulo} · Elixir`;
+const resumen = descripcion.length > 160 ? `${descripcion.slice(0, 157).trimEnd()}...` : descripcion;
+const imagenCompartir = new URL(imagen || '/imagenes/DonJulio70.webp', Astro.site ?? Astro.url).href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={resumen} />
+    <link rel="canonical" href={canonical} />
+    {!indexar && <meta name="robots" content="noindex" />}
+
+    <!-- Open Graph: como se ve el enlace al compartirlo (WhatsApp, Facebook, X) -->
+    <meta property="og:type" content={tipo} />
+    <meta property="og:site_name" content="Elixir" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={resumen} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imagenCompartir} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#1c1c1c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Las fuentes del sistema evitan una descarga que bloqueaba el primer render. -->
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="saltar no-imprimir" href="#contenido">Saltar al contenido</a>
+    {!sinCabecera && <div class="no-imprimir"><TopBar admin={admin} /></div>}
+    {admin && <div class="no-imprimir"><AdminNav /></div>}
+
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+
+    {!sinCabecera && (
+      <footer class="pie no-imprimir">
+        <div class="contenedor">
+          <span>© 2026 Elixir · Proyecto de Programacion Web 2</span>
+          <nav aria-label="Pie de pagina">
+            <a href="/tienda">Tienda</a>
+            <a href="/mis-pedidos">Mis pedidos</a>
+          </nav>
+          <span>Evita el exceso. Prohibida la venta a menores de edad.</span>
+        </div>
+      </footer>
+    )}
+  </body>
+</html>

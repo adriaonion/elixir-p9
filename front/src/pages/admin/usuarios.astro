@@ -1,0 +1,17 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import AdminUsuarios from '../../components/islands/AdminUsuarios.jsx';
+---
+
+<Base titulo="Usuarios - Admin" admin>
+  <div class="contenedor pagina">
+    <div class="encabezado-pagina">
+      <div>
+        <h1>Usuarios</h1>
+        <p>Las cuentas se desactivan, no se borran. Siempre debe quedar un administrador activo.</p>
+      </div>
+    </div>
+    <AdminUsuarios client:load />
+  </div>
+</Base>

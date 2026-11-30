@@ -1,0 +1,17 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+import MisPedidos from '../components/islands/MisPedidos.jsx';
+---
+
+<Base titulo="Mis pedidos">
+  <div class="contenedor-angosto pagina">
+    <div class="encabezado-pagina">
+      <div>
+        <h1>Mis pedidos</h1>
+        <p>Consulta el estado de tus compras. Se actualiza solo.</p>
+      </div>
+    </div>
+    <MisPedidos client:load />
+  </div>
+</Base>

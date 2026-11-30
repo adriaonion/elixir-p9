@@ -1,0 +1,17 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import AdminDashboard from '../../components/islands/AdminDashboard.jsx';
+---
+
+<Base titulo="Resumen - Admin" admin>
+  <div class="contenedor pagina">
+    <div class="encabezado-pagina">
+      <div>
+        <h1>Resumen de ventas</h1>
+        <p>Se actualiza solo cuando hay ventas o cambios.</p>
+      </div>
+    </div>
+    <AdminDashboard client:only="react" />
+  </div>
+</Base>

@@ -1,0 +1,11 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+import PagoEmbebido from '../components/islands/PagoEmbebido.jsx';
+---
+
+<Base titulo="Pagar pedido">
+  <div class="contenedor pagina">
+    <PagoEmbebido client:load />
+  </div>
+</Base>

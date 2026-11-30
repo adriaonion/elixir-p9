@@ -1,0 +1,11 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import PagoResultado from '../../components/islands/PagoResultado.jsx';
+---
+
+<Base titulo="Resultado del pago">
+  <div class="contenedor-angosto pagina">
+    <PagoResultado client:load />
+  </div>
+</Base>

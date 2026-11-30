@@ -1,0 +1,11 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+import Comprobante from '../components/islands/Comprobante.jsx';
+---
+
+<Base titulo="Comprobante de compra">
+  <div class="contenedor pagina">
+    <Comprobante client:load />
+  </div>
+</Base>
