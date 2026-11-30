@@ -5,6 +5,8 @@ import '../index.css';
 import TopBar from '../components/TopBar.astro';
 import AdminNav from '../components/AdminNav.astro';
 
+import { pwaInfo } from 'virtual:pwa-info';
+
 interface Props {
   titulo: string;
   descripcion?: string;
@@ -52,11 +54,16 @@ const imagenCompartir = new URL(imagen || '/imagenes/DonJulio70.webp', Astro.sit
     <meta property="og:image" content={imagenCompartir} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <meta name="theme-color" content="#1c1c1c" />
+    <meta name="theme-color" content="#6b1d2a" />
+<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+{pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Las fuentes del sistema evitan una descarga que bloqueaba el primer render. -->
     <slot name="head" />
   </head>
+
+
   <body>
     <a class="saltar no-imprimir" href="#contenido">Saltar al contenido</a>
     {!sinCabecera && <div class="no-imprimir"><TopBar admin={admin} /></div>}
@@ -78,5 +85,17 @@ const imagenCompartir = new URL(imagen || '/imagenes/DonJulio70.webp', Astro.sit
         </div>
       </footer>
     )}
+
+<script>
+  import { registerSW } from 'virtual:pwa-register';
+
+  registerSW({
+    immediate: true,
+    onRegisterError(error) {
+      console.error('No se pudo registrar la PWA:', error);
+    },
+  });
+</script>
+
   </body>
 </html>

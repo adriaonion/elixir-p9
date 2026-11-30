@@ -16,6 +16,7 @@
   "dependencies": {
     "@astrojs/netlify": "^8.2.9",
     "@astrojs/react": "^7.0.0",
+    "@astrojs/vercel": "^11.0.22",
     "@didit-protocol/sdk-web": "0.5.1",
     "@netlify/blobs": "^11.1.4",
     "@types/react": "^19.3.0",
@@ -34,6 +35,8 @@
     "react-is": "$react"
   },
   "devDependencies": {
-    "@astrojs/node": "^11.1.14"
+    "@astrojs/node": "^11.1.14",
+    "@vite-pwa/astro": "^2.0.5",
+    "sharp": "^0.35.6"
   }
 }
