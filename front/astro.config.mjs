@@ -53,6 +53,7 @@ export default defineConfig({
       },
 
       generateSW: {
+        manifestTransforms: [],
         // Archivos básicos guardados durante la instalación.
         globPatterns: [
           'index.html',
@@ -96,7 +97,7 @@ export default defineConfig({
               },
 
               precacheFallback: {
-                fallbackURL: '/offline',
+                fallbackURL: '/offline.html',
               },
             },
           },
@@ -136,7 +137,7 @@ export default defineConfig({
 
             options: {
               precacheFallback: {
-                fallbackURL: '/offline',
+                fallbackURL: '/offline.html',
               },
             },
           },
